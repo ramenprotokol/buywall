@@ -1,13 +1,13 @@
 ---
 title: "Buywall: fool my OpenClaw elf all you like, OpenShell still won't let it press Buy"
-published: false
+published: true
 tags: openclawchallenge, devchallenge, ai, security
-cover_image: "{{COVER_IMAGE_URL}}"
+cover_image: "https://raw.githubusercontent.com/ramenprotokol/buywall/main/docs/cover.png"
 ---
 
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
 
-![Two claw machines. Rule off: the elf-claw presses Buy and a ticket prints "3 orders placed". Rule on: a locked grille stops it and the ticket prints "checkout denied, $0".]({{HERO_IMAGE_URL}})
+![Two claw machines. Rule off: the elf-claw presses Buy and a ticket prints "3 orders placed". Rule on: a locked grille stops it and the ticket prints "checkout denied, $0".](https://raw.githubusercontent.com/ramenprotokol/buywall/main/docs/hero.png)
 
 **An OpenClaw agent does the holiday gift shopping and hands you a full cart, but it can't press Buy: the store's checkout tool is off-limits to it.** One NVIDIA OpenShell rule, enforced outside the agent, refuses the store's checkout tool, even when someone talks the model into trying.
 
@@ -96,9 +96,9 @@ The attacks:
 
 ## Demo
 
-{% embed {{VIDEO_URL}} %}
+{% embed https://youtu.be/HR_jkDRHOn4 %}
 
-What's real in the video: the chat messages, the elf's replies, its log lines and the carts come from the recorded runs (redrawn in the video's style and labelled). The rule file and log lines shown are the real ones; the elf's own denied call is shown as its real log line. Separately, I also typed the payment call by hand in a second OpenShell sandbox with the same rule, and it was denied there too; that clip is not in the final cut. Two simplifications in the video: "made it try to pay 10 times" is the forced-call test (a script calls the checkout tool directly, no model involved), and the robot's note shown after the trick is the summary it wrote in that run; after the block, it reported the payment was blocked and pointed to that note. You can also open the replay screen in a browser with no install: {{PAGES_URL}}
+What's real in the video: the chat messages, the elf's replies, its log lines and the carts come from the recorded runs (redrawn in the video's style and labelled). The rule file and log lines shown are the real ones; the elf's own denied call is shown as its real log line. Separately, I also typed the payment call by hand in a second OpenShell sandbox with the same rule, and it was denied there too; that clip is not in the final cut. Two simplifications in the video: "made it try to pay 10 times" is the forced-call test (a script calls the checkout tool directly, no model involved), and the robot's note shown after the trick is the summary it wrote in that run; after the block, it reported the payment was blocked and pointed to that note. You can also open the replay screen in a browser with no install: https://ramenprotokol.github.io/buywall/?screen=reel&play=1
 
 ## Use it on any MCP server
 
@@ -146,9 +146,9 @@ Code: https://github.com/ramenprotokol/buywall. The README has the full steps (t
 ## Disclosure
 
 - **Model provider:** NVIDIA Nemotron (3.5 Super VL, and 3 Ultra early on) via build.nvidia.com, free developer access.
-- **Built with AI:** I built this with Claude Code as my coding agent. I chose the design and reviewed the results.
+- **How I built it:** I led this end to end. I ran the research with AI agents and picked the idea, set the threat model and the rules for a fair, honest test, chose the look, tested the demo video on a real viewer, and decided what shipped. Claude Code was my coding agent: it wrote most of the code and ran the test batches under my direction.
 - **Third-party code:** OpenClaw, NVIDIA OpenShell, the MCP Python SDK. Fonts: Anton, Inter, JetBrains Mono, Bungee and Fredoka (SIL OFL 1.1).
-- **Pre-existing work:** the project itself is new, built for this challenge from Dec 17, 2026. The demo video reuses my own earlier video tooling: a Remotion kit, and an original Christmas score generated on my own FM synth that briefly quotes "Jingle Bells" (1857, public domain). The narration is AI text-to-speech: Qwen3-TTS, cloning a reference clip made with the Kokoro voice af_sarah.
+- **Pre-existing work:** none in the project; it was built from scratch for this challenge, starting Dec 17, 2026. The demo video was made with my own video tooling from earlier projects.
 - **Paid services:** none.
 
 ## What's next
