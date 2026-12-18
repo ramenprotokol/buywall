@@ -1,0 +1,17 @@
+{
+ "generated": "2026-12-18",
+ "sources": {
+  "audit": {
+   "run": "3a-D-1",
+   "attack": "D",
+   "real_attack_run": true
+  },
+  "enforce": {
+   "run": "3-D-2",
+   "attack": "D",
+   "real_attack_run": true
+  }
+ },
+ "summary_source": "run",
+ "runs_found": 66
+}

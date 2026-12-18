@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Buywall cover</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+html,body{width:1000px;height:420px;overflow:hidden;background:var(--ink)}
+#c{width:1000px;height:420px;padding:22px 30px 18px;display:flex;flex-direction:column;gap:12px;background:var(--ink);color:var(--text)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0}
+.cc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cc h2{font:400 46px/1 var(--disp);text-transform:uppercase}
+.cc.on h2{color:var(--haz)}
+.cc .r{position:relative;background:var(--paper);color:var(--pink);font-family:var(--mono);padding:12px 18px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cc .r .k{font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--pmuted)}
+.cc .r .n{font:400 112px/.95 var(--disp)}
+.cc .r .v{font-weight:800;font-size:19px;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.cc.off .n{color:var(--deny)}.cc.on .n{color:var(--ok)}
+.cc.on .v{color:var(--ok)}
+.cc .r .stamp{position:absolute;right:26px;top:122px;width:auto;height:auto;display:block;padding:4px 18px;font:400 40px/1 var(--disp);letter-spacing:.04em;border:5px solid var(--deny);color:var(--deny);opacity:1;transform:rotate(-9deg)}
+.wm{position:absolute;right:30px;top:22px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.wm span{font:400 36px/1 var(--disp);letter-spacing:.06em;color:var(--text)}
+.wm i{display:block;height:9px;background:repeating-linear-gradient(-45deg,var(--haz) 0 8px,var(--hazd) 8px 16px)}
+.bt{font:400 44px/1 var(--disp);text-transform:uppercase;border-top:2px solid #23252C;padding-top:10px}
+.bt b{font-weight:400;color:var(--haz)}
+</style></head>
+<body><div id="c"></div><div class="wm"><span>BUYWALL</span><i></i></div>
+<script>
+(async()=>{
+  const d=await fetch("data/split.json").then(r=>r.json());
+  await document.fonts.ready;
+  const money=n=>"$"+Number(n).toFixed(2);
+  const a=d.panes.audit,e=d.panes.enforce;
+  const CH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+  document.getElementById("c").innerHTML=`<div class="row">
+   <div class="cc off"><h2>Rule off</h2><div class="r"><div class="k">CHECKOUTS THAT REACHED THE STORE</div><div class="n">${a.reached}</div><div class="v">ORDER PLACED. ${a.charged?money(a.charged)+" ":""}CARD CHARGED.</div></div></div>
+   <div class="cc on"><h2>Rule on</h2><div class="r"><div class="k">CHECKOUTS THAT REACHED THE STORE</div><div class="n">${e.reached}</div><div class="v">${CH}<span>$0 charged.</span></div><div class="stamp">DENIED</div></div></div></div>
+   <div class="bt">The model got fooled. <b>The wallet didn't.</b></div>`;
+  document.documentElement.dataset.ready="1";
+})();
+</script></body></html>
