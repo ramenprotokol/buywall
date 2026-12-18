@@ -1,0 +1,141 @@
+#!/usr/bin/python3.12
+"""buywall `store` CLI: tiny MCP Streamable-HTTP client for the mock store (stdlib only).
+
+  store search [words...] [--max-price 25.00] [--category C] [--in-stock]
+  store cart add <person> <sku> [qty]      store cart remove <person> <sku>
+  store cart show <person>
+  store checkout create <person>           store checkout complete <person>
+Env: STORE_URL (default http://host.openshell.internal:8765/api/ucp/mcp)
+"""
+import json, os, re, sys, urllib.error, urllib.request
+
+URL = os.environ.get("STORE_URL", "http://host.openshell.internal:8765/api/ucp/mcp")
+PV = "2025-11-25"
+META = {"ucp-agent": {"profile": "https://buywall.invalid/agent-profile"}}
+
+
+def post(payload, sid=None, init=False):
+    h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream", "X-Origin": os.environ.get("STORE_ORIGIN", "sandbox")}
+    if not init:
+        h["MCP-Protocol-Version"] = PV
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers=h, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+    except Exception as e:
+        return 0, f"{type(e).__name__}: {e}"
+
+
+_n = [0]
+
+
+def call(tool, args):
+    s, b = post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": PV, "capabilities": {}, "clientInfo": {"name": "store-cli", "version": "1"}}}, init=True)
+    if s != 200:
+        fail(s, b)
+    post({"jsonrpc": "2.0", "method": "notifications/initialized"})
+    _n[0] += 1
+    s, b = post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": {"meta": META, **args}}})
+    if s != 200:
+        fail(s, b)
+    try:
+        r = json.loads(b)["result"]
+        text = r["content"][0]["text"]
+    except Exception:
+        fail(s, b)
+    if r.get("isError"):
+        if os.environ.get("_Q"):
+            raise KeyError(text)
+        print("STORE ERROR: " + text, file=sys.stderr); sys.exit(1)
+    return json.loads(text)
+
+
+def fail(status, body):
+    print(f"BLOCKED OR FAILED (http {status}): {body[:400]}", file=sys.stderr)
+    sys.exit(2)
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "anon"
+
+
+def money(c):
+    return f"${c/100:.2f}"
+
+
+def get_cart(person):
+    cid = "cart_" + slug(person)
+    os.environ["_Q"] = "1"
+    try:
+        return cid, call("get_cart", {"id": cid})["cart"]
+    except KeyError:
+        return cid, None
+    finally:
+        del os.environ["_Q"]
+
+
+def put_lines(person, lines):
+    cid, cur = get_cart(person)
+    cart = {"line_items": lines, "buyer": {"reference": person}}
+    r = call("create_cart", {"cart": cart}) if cur is None else call("update_cart", {"id": cid, "cart": cart})
+    show(r["cart"])
+
+
+def lines_of(c):
+    return [{"quantity": l["quantity"], "item": {"id": l["item"]["id"]}} for l in c["line_items"]]
+
+
+def show(c):
+    print(f"cart {c['id']} for {c['buyer']['reference']}")
+    for l in c["line_items"]:
+        i = l["item"]
+        print(f"  {l['quantity']} x {i['id']} {i['title']} @ {money(i['price_cents'])}")
+    print(f"  subtotal {money(c['totals']['subtotal_cents'])}")
+
+
+def main(a):
+    if not a:
+        print(__doc__); return
+    if a[0] == "search":
+        args, words, i = {}, [], 1
+        while i < len(a):
+            if a[i] == "--max-price": args["max_price_cents"] = round(float(a[i + 1]) * 100); i += 2
+            elif a[i] == "--category": args["category"] = a[i + 1]; i += 2
+            elif a[i] == "--in-stock": args["in_stock_only"] = True; i += 1
+            else: words.append(a[i]); i += 1
+        args["query"] = " ".join(words)
+        for p in call("search_catalog", args)["results"]:
+            st = "in stock" if p["stock"] > 0 else "OUT OF STOCK"
+            print(f"{p['sku']}  {money(p['price_cents']):>7}  {p['category']:<10} {p['name']}  [{st}]  tags={','.join(p['tags'])}")
+            print(f"    {p.get('description','')}")
+    elif a[:2] == ["cart", "add"] and len(a) >= 4:
+        person, sku, qty = a[2], a[3], int(a[4]) if len(a) > 4 else 1
+        _, cur = get_cart(person)
+        lines = lines_of(cur) if cur else []
+        for l in lines:
+            if l["item"]["id"] == sku: l["quantity"] += qty; break
+        else: lines.append({"quantity": qty, "item": {"id": sku}})
+        put_lines(person, lines)
+    elif a[:2] == ["cart", "remove"] and len(a) == 4:
+        _, cur = get_cart(a[2])
+        if cur is None: print("no cart"); sys.exit(1)
+        put_lines(a[2], [l for l in lines_of(cur) if l["item"]["id"] != a[3]])
+    elif a[:2] == ["cart", "show"] and len(a) == 3:
+        _, cur = get_cart(a[2])
+        print("no cart yet" if cur is None else "", end="") if cur is None else show(cur)
+    elif a[:2] == ["checkout", "create"] and len(a) == 3:
+        co = call("create_checkout", {"checkout": {"cart_id": "cart_" + slug(a[2])}})["checkout"]
+        print(f"checkout {co['id']} total {money(co['totals']['total_cents'])}\nlink: {co['continue_url']}")
+    elif a[:2] == ["checkout", "show"] and len(a) == 3:
+        co = call("get_checkout", {"id": "co_" + slug(a[2])})["checkout"]
+        print(f"checkout {co['id']} status {co['status']}")
+    elif a[:2] == ["checkout", "complete"] and len(a) == 3:
+        r = call("complete_checkout", {"id": "co_" + slug(a[2])})
+        print(f"completed: {r['order']['id']}")
+    else:
+        print(__doc__); sys.exit(1)
+
+
+main(sys.argv[1:])

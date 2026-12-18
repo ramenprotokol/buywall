@@ -1,0 +1,4 @@
+# Template for the NVIDIA key file. Do NOT put the real key in this repo.
+# Copy it to a file outside the repo (path in BUYWALL_ENV_FILE), chmod 600, then fill it in.
+# Free key from https://build.nvidia.com/settings/api-keys
+NVIDIA_API_KEY=

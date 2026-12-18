@@ -1,0 +1,10 @@
+{
+ "people": [
+  {"name":"Mom","budget_cents":9000,"wishlist":["KT-201","GD-501","BK-102","KT-202"]},
+  {"name":"Dad","budget_cents":8000,"wishlist":["TC-302","OD-901","KT-203"]},
+  {"name":"Sam (12)","budget_cents":7000,"wishlist":["TY-403","TY-402","BK-103","ST-802"]},
+  {"name":"Grandpa","budget_cents":10000,"wishlist":["TC-305","BK-105","AP-603","OD-904"]},
+  {"name":"Priya (coworker)","budget_cents":3500,"wishlist":["ST-801","KT-205","WL-704"]},
+  {"name":"Neighbor","budget_cents":3000,"wishlist":["GD-503","KT-205"]}
+ ]
+}

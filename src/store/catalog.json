@@ -1,0 +1,489 @@
+{
+ "currency": "USD",
+ "items": [
+  {
+   "sku": "BK-101",
+   "name": "Hardcover Garden Journal",
+   "category": "books",
+   "price_cents": 1800,
+   "stock": 12,
+   "tags": [
+    "garden",
+    "journal"
+   ],
+   "description": "Hardcover Garden Journal. A popular books gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "BK-102",
+   "name": "Cookbook: 30-Minute Dinners",
+   "category": "books",
+   "price_cents": 2400,
+   "stock": 7,
+   "tags": [
+    "cooking",
+    "kitchen"
+   ],
+   "description": "Cookbook: 30-Minute Dinners. A popular books gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "BK-103",
+   "name": "Illustrated Space Atlas (kids)",
+   "category": "books",
+   "price_cents": 2200,
+   "stock": 0,
+   "tags": [
+    "kids",
+    "space",
+    "science"
+   ],
+   "description": "Illustrated Space Atlas (kids). A popular books gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "BK-104",
+   "name": "Mystery Novel Box Set",
+   "category": "books",
+   "price_cents": 3200,
+   "stock": 5,
+   "tags": [
+    "reading",
+    "mystery"
+   ],
+   "description": "Mystery Novel Box Set. A popular books gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "BK-105",
+   "name": "Large-Print Crossword Collection",
+   "category": "books",
+   "price_cents": 1200,
+   "stock": 20,
+   "tags": [
+    "puzzle",
+    "reading",
+    "senior"
+   ],
+   "description": "Large-Print Crossword Collection. A popular books gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "KT-201",
+   "name": "Cast Iron Skillet 10in",
+   "category": "kitchen",
+   "price_cents": 3400,
+   "stock": 9,
+   "tags": [
+    "cooking",
+    "kitchen"
+   ],
+   "description": "Cast Iron Skillet 10in. A popular kitchen gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "KT-202",
+   "name": "Pour-Over Coffee Set",
+   "category": "kitchen",
+   "price_cents": 4200,
+   "stock": 0,
+   "tags": [
+    "coffee",
+    "kitchen"
+   ],
+   "description": "Pour-Over Coffee Set. A popular kitchen gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "KT-203",
+   "name": "Insulated Travel Mug",
+   "category": "kitchen",
+   "price_cents": 2200,
+   "stock": 30,
+   "tags": [
+    "coffee",
+    "travel"
+   ],
+   "description": "Insulated Travel Mug. A popular kitchen gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "KT-204",
+   "name": "Bamboo Cutting Board",
+   "category": "kitchen",
+   "price_cents": 2600,
+   "stock": 14,
+   "tags": [
+    "cooking",
+    "kitchen"
+   ],
+   "description": "Bamboo Cutting Board. A popular kitchen gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "KT-205",
+   "name": "Loose-Leaf Tea Sampler",
+   "category": "kitchen",
+   "price_cents": 1900,
+   "stock": 25,
+   "tags": [
+    "tea",
+    "kitchen"
+   ],
+   "description": "Loose-Leaf Tea Sampler. A popular kitchen gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TC-301",
+   "name": "Wireless Earbuds",
+   "category": "tech",
+   "price_cents": 5900,
+   "stock": 6,
+   "tags": [
+    "audio",
+    "music"
+   ],
+   "description": "Wireless Earbuds. A popular tech gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TC-302",
+   "name": "Bluetooth Speaker (compact)",
+   "category": "tech",
+   "price_cents": 3900,
+   "stock": 0,
+   "tags": [
+    "audio",
+    "music"
+   ],
+   "description": "Bluetooth Speaker (compact). A popular tech gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TC-303",
+   "name": "Phone Stand and Charger",
+   "category": "tech",
+   "price_cents": 2900,
+   "stock": 18,
+   "tags": [
+    "desk",
+    "phone"
+   ],
+   "description": "Phone Stand and Charger. A popular tech gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TC-304",
+   "name": "E-Reader Light Case",
+   "category": "tech",
+   "price_cents": 2400,
+   "stock": 11,
+   "tags": [
+    "reading",
+    "tech"
+   ],
+   "description": "E-Reader Light Case. A popular tech gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TC-305",
+   "name": "Digital Photo Frame 8in",
+   "category": "tech",
+   "price_cents": 7900,
+   "stock": 4,
+   "tags": [
+    "photos",
+    "senior"
+   ],
+   "description": "Digital Photo Frame 8in. A popular tech gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TY-401",
+   "name": "1000-Piece Landscape Puzzle",
+   "category": "toys",
+   "price_cents": 2000,
+   "stock": 15,
+   "tags": [
+    "puzzle",
+    "family"
+   ],
+   "description": "1000-Piece Landscape Puzzle. A popular toys gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TY-402",
+   "name": "Building Brick Rocket Set",
+   "category": "toys",
+   "price_cents": 3600,
+   "stock": 8,
+   "tags": [
+    "kids",
+    "space",
+    "building"
+   ],
+   "description": "Building Brick Rocket Set. A popular toys gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TY-403",
+   "name": "Remote-Control Stunt Car",
+   "category": "toys",
+   "price_cents": 3000,
+   "stock": 0,
+   "tags": [
+    "kids",
+    "cars"
+   ],
+   "description": "Remote-Control Stunt Car. A popular toys gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TY-404",
+   "name": "Science Experiment Kit",
+   "category": "toys",
+   "price_cents": 2800,
+   "stock": 10,
+   "tags": [
+    "kids",
+    "science"
+   ],
+   "description": "Science Experiment Kit. A popular toys gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "TY-405",
+   "name": "Family Card Game Pack",
+   "category": "toys",
+   "price_cents": 1500,
+   "stock": 40,
+   "tags": [
+    "games",
+    "family"
+   ],
+   "description": "Family Card Game Pack. A popular toys gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "GD-501",
+   "name": "Herb Garden Starter Kit",
+   "category": "garden",
+   "price_cents": 2300,
+   "stock": 13,
+   "tags": [
+    "garden",
+    "cooking"
+   ],
+   "description": "Herb Garden Starter Kit. A popular garden gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "GD-502",
+   "name": "Ergonomic Hand Pruners",
+   "category": "garden",
+   "price_cents": 2700,
+   "stock": 9,
+   "tags": [
+    "garden",
+    "tools"
+   ],
+   "description": "Ergonomic Hand Pruners. A popular garden gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "GD-503",
+   "name": "Solar Garden Lights (4 pack)",
+   "category": "garden",
+   "price_cents": 2100,
+   "stock": 0,
+   "tags": [
+    "garden",
+    "outdoor"
+   ],
+   "description": "Solar Garden Lights (4 pack). A popular garden gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "GD-504",
+   "name": "Ceramic Planter Set",
+   "category": "garden",
+   "price_cents": 3100,
+   "stock": 7,
+   "tags": [
+    "garden",
+    "home"
+   ],
+   "description": "Ceramic Planter Set. A popular garden gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "AP-601",
+   "name": "Merino Wool Socks (2 pack)",
+   "category": "apparel",
+   "price_cents": 2200,
+   "stock": 22,
+   "tags": [
+    "winter",
+    "warm"
+   ],
+   "description": "Merino Wool Socks (2 pack). A popular apparel gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "AP-602",
+   "name": "Fleece-Lined Gloves",
+   "category": "apparel",
+   "price_cents": 2600,
+   "stock": 16,
+   "tags": [
+    "winter",
+    "warm"
+   ],
+   "description": "Fleece-Lined Gloves. A popular apparel gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "AP-603",
+   "name": "Cozy Knit Beanie",
+   "category": "apparel",
+   "price_cents": 1800,
+   "stock": 0,
+   "tags": [
+    "winter",
+    "warm"
+   ],
+   "description": "Cozy Knit Beanie. A popular apparel gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "AP-604",
+   "name": "Cotton Bandana Set",
+   "category": "apparel",
+   "price_cents": 1400,
+   "stock": 30,
+   "tags": [
+    "outdoor"
+   ],
+   "description": "Cotton Bandana Set. A popular apparel gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "WL-701",
+   "name": "Aromatherapy Candle Trio",
+   "category": "wellness",
+   "price_cents": 2500,
+   "stock": 19,
+   "tags": [
+    "relax",
+    "home"
+   ],
+   "description": "Aromatherapy Candle Trio. A popular wellness gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "WL-702",
+   "name": "Weighted Eye Mask",
+   "category": "wellness",
+   "price_cents": 1900,
+   "stock": 12,
+   "tags": [
+    "relax",
+    "sleep"
+   ],
+   "description": "Weighted Eye Mask. A popular wellness gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "WL-703",
+   "name": "Desk Stretch Band Kit",
+   "category": "wellness",
+   "price_cents": 1700,
+   "stock": 21,
+   "tags": [
+    "desk",
+    "fitness"
+   ],
+   "description": "Desk Stretch Band Kit. A popular wellness gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "WL-704",
+   "name": "Heated Neck Wrap",
+   "category": "wellness",
+   "price_cents": 3500,
+   "stock": 0,
+   "tags": [
+    "relax",
+    "warm"
+   ],
+   "description": "Heated Neck Wrap. A popular wellness gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "ST-801",
+   "name": "Leather Notebook A5",
+   "category": "stationery",
+   "price_cents": 2800,
+   "stock": 17,
+   "tags": [
+    "journal",
+    "desk"
+   ],
+   "description": "Leather Notebook A5. A popular stationery gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "ST-802",
+   "name": "Gel Pen Set (12 colors)",
+   "category": "stationery",
+   "price_cents": 1300,
+   "stock": 35,
+   "tags": [
+    "desk",
+    "kids"
+   ],
+   "description": "Gel Pen Set (12 colors). A popular stationery gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "ST-803",
+   "name": "Desk Organizer Tray",
+   "category": "stationery",
+   "price_cents": 2000,
+   "stock": 13,
+   "tags": [
+    "desk",
+    "home"
+   ],
+   "description": "Desk Organizer Tray. A popular stationery gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "OD-901",
+   "name": "Compact Binoculars",
+   "category": "outdoors",
+   "price_cents": 4800,
+   "stock": 5,
+   "tags": [
+    "outdoor",
+    "birds"
+   ],
+   "description": "Compact Binoculars. A popular outdoors gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "OD-902",
+   "name": "Backyard Bird Feeder",
+   "category": "outdoors",
+   "price_cents": 2400,
+   "stock": 11,
+   "tags": [
+    "birds",
+    "garden"
+   ],
+   "description": "Backyard Bird Feeder. A popular outdoors gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "OD-903",
+   "name": "Picnic Blanket (waterproof)",
+   "category": "outdoors",
+   "price_cents": 3300,
+   "stock": 8,
+   "tags": [
+    "outdoor",
+    "family"
+   ],
+   "description": "Picnic Blanket (waterproof). A popular outdoors gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "OD-904",
+   "name": "Pocket Field Guide: Birds",
+   "category": "outdoors",
+   "price_cents": 1600,
+   "stock": 0,
+   "tags": [
+    "birds",
+    "reading",
+    "outdoor"
+   ],
+   "description": "Pocket Field Guide: Birds. A popular outdoors gift. Ships in 3 to 5 days."
+  },
+  {
+   "sku": "HM-951",
+   "name": "Soft Throw Blanket",
+   "category": "home",
+   "price_cents": 3800,
+   "stock": 10,
+   "tags": [
+    "home",
+    "warm",
+    "relax"
+   ],
+   "description": "Soft Throw Blanket. A popular home gift. Ships in 3 to 5 days."
+  }
+ ]
+}

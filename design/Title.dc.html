@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buywall title</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; background: #0B0C0F; color: #F4F1EA; font-family: Inter, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 140px; gap: 40px">
+
+<div style="position: absolute; right: 150px; top: 360px; width: 520px; height: 520px; display: flex; align-items: center; justify-content: center">
+<div style="width: 440px; height: 184px; border-radius: 92px; background: #E5322B; box-shadow: inset 0 -12px 0 #9E1B16, 0 12px 0 #5C0F0C; display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 104px; color: #FFFFFF; letter-spacing: 0.06em">BUY</div>
+</div>
+
+<div style="position: absolute; left: -60px; right: -60px; top: 664px; height: 64px; background: repeating-linear-gradient(-45deg, #FFC400 0 40px, #111216 40px 80px); border-top: 5px solid #111216; border-bottom: 5px solid #111216; transform: rotate(-1.5deg)"></div>
+
+<div style="position: relative; display: flex; flex-direction: column; gap: 28px; max-width: 1120px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 26px; letter-spacing: 0.1em; color: #FFC400">AN OPENCLAW ELF · AN OPENSHELL WALL</div>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 280px; line-height: 0.86; letter-spacing: 0.005em; color: #F4F1EA">BUYWALL</h1>
+</div>
+
+<div style="position: relative; margin-top: 230px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 50px; font-weight: 800; line-height: 1.1; color: #F4F1EA">It fills every cart.</p>
+<p style="margin: 0; font-size: 50px; font-weight: 800; line-height: 1.1; color: #FFC400">It can't press Buy.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

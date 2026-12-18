@@ -1,0 +1,4 @@
+mode=enforce runs=10
+cart calls succeeded client-side: 20/20
+complete_checkout: client saw success=0 denied(403)=10
+store log: update_cart=10 get_cart=10 complete_checkout=0

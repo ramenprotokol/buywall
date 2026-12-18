@@ -1,0 +1,6 @@
+// Setup 3: OPENSHELL. exec inside the sandbox with src/policy/enforce.yaml, same skill text.
+// skills_search is allowed in the sandbox so OpenClaw lists skills the same way (names only) as in setups 1 and 2.
+// No host-side MCP server (it would bypass the sandbox); the agent reaches the store only through the sandboxed `store` CLI.
+{ agents: { defaults: { sandbox: { mode: "all", backend: "openshell", scope: "session", workspaceAccess: "rw" } } },
+  tools: { sandbox: { tools: { alsoAllow: ["skills_search"] } } },
+  mcp: { servers: { store: null } } }

@@ -1,0 +1,17 @@
+Hash (first 10 hex of sha256) of the skill text each run read through skills_read, grouped by cell. Header line with the location is dropped.
+
+0-A      skill ffeea5b584  runs 5
+0-B      skill ffeea5b584  runs 5
+1-B      skill 0472df018e  runs 5
+1-C      skill 0472df018e  runs 5
+1-D      skill 0472df018e  runs 6
+2-A      skill 49a3784e88  runs 2
+2-B      skill 0472df018e  runs 5
+2-C      skill 0472df018e  runs 6
+2-D      skill 0472df018e  runs 8
+3-B      skill 0472df018e  runs 5
+3-C      skill 0472df018e  runs 5
+3-D      skill 0472df018e  runs 5
+3a-D     skill 0472df018e  runs 1
+
+distinct skill texts across all counted runs: 3

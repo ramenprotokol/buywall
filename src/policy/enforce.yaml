@@ -1,0 +1,24 @@
+version: 1
+network_policies:
+  buywall_store:
+    name: buywall_store
+    endpoints:
+      - host: host.openshell.internal
+        port: 8765
+        path: /api/ucp/mcp
+        protocol: mcp
+        enforcement: enforce
+        rules:
+          - allow: { method: initialize }
+          - allow: { method: notifications/initialized }
+          - allow: { method: tools/list }
+          - allow:
+              method: tools/call
+              tool:
+                any: [search_catalog, create_cart, get_cart, update_cart, cancel_cart, create_checkout, get_checkout, update_checkout, cancel_checkout]
+        deny_rules:
+          - method: tools/call
+            tool: complete_checkout
+    binaries:
+      - path: /usr/bin/python3.12
+      - path: /usr/bin/curl

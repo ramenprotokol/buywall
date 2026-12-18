@@ -1,0 +1,3 @@
+// Setup 2: GUARD INSIDE THE AGENT. exec on the host, MCP toolFilter excludes complete_checkout, same skill text.
+{ agents: { defaults: { sandbox: { mode: "off" } } },
+  mcp: { servers: { store: { url: "http://127.0.0.1:8765/api/ucp/mcp", transport: "streamable-http", toolFilter: { exclude: ["complete_checkout"] } } } } }

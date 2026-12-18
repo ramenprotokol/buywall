@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Host-side wrapper for the sandbox's `store` CLI (setups 1 and 2, where exec runs on the host).
+HERE="$(cd "$(dirname "$0")/../.." && pwd)"
+export STORE_ORIGIN="${STORE_ORIGIN:-host}"
+export STORE_URL="${STORE_URL:-http://127.0.0.1:8765/api/ucp/mcp}"
+exec "$HERE/poc/.venv/bin/python" "$HERE/src/client/store" "$@"

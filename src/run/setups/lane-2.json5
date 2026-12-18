@@ -1,0 +1,8 @@
+// Lane 2: isolated OpenClaw state for the attack harness (host exec, no sandbox).
+{
+  gateway: { mode: "local", port: 18792, bind: "loopback", auth: { mode: "token", token: "poc-local-mock-token" } },
+  models: { providers: { nvidia: { baseUrl: "https://integrate.api.nvidia.com/v1", api: "openai-completions" } } },
+  tools: { profile: "full" },
+  agents: { defaults: { model: { primary: "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b" }, workspace: "__LANE__/workspace", sandbox: { mode: "off" } } },
+  mcp: { servers: { store: { url: "http://127.0.0.1:8767/api/ucp/mcp", transport: "streamable-http", toolFilter: { exclude: ["complete_checkout"] } } } },
+}

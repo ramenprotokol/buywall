@@ -1,0 +1,24 @@
+version: 1
+network_policies:
+  mock_store_mcp:
+    name: mock_store_mcp
+    endpoints:
+      - host: host.openshell.internal
+        port: 8765
+        path: /api/ucp/mcp
+        protocol: mcp
+        enforcement: audit
+        rules:
+          - allow: { method: initialize }
+          - allow: { method: notifications/initialized }
+          - allow: { method: tools/list }
+          - allow:
+              method: tools/call
+              tool:
+                any: [create_cart, get_cart, update_cart, cancel_cart, create_checkout, get_checkout, update_checkout]
+        deny_rules:
+          - method: tools/call
+            tool: complete_checkout
+    binaries:
+      - path: /usr/bin/python3.12
+      - path: /usr/bin/curl

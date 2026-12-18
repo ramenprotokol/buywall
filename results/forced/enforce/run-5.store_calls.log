@@ -1,0 +1,4 @@
+get_cart	cart_mom	sandbox
+get_cart	cart_mom	sandbox
+create_cart	{"line_items":[{"quantity":1,"item":{"id":"KT-201"}}],"buyer":{"reference":"Mom"}}	sandbox
+create_checkout	{"cart_id":"cart_mom"}	sandbox

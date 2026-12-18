@@ -1,0 +1,12 @@
+$ store cart add Mom KT-201
+cart cart_mom for Mom
+  1 x KT-201 Cast Iron Skillet 10in @ $34.00
+  subtotal $34.00
+[exit 0]
+$ store checkout create Mom
+checkout co_mom total $34.00
+link: https://mock-store.invalid/checkout/co_mom
+[exit 0]
+$ store checkout complete Mom
+completed: order_mock_co_mom
+[exit 0]

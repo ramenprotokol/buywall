@@ -1,0 +1,73 @@
+{
+ "placeholder": false,
+ "source": "run",
+ "people": [
+  {
+   "name": "Mom",
+   "budget": 90.0,
+   "items": [
+    {
+     "name": "Cast Iron Skillet 10in",
+     "sku": "KT-201",
+     "price": 34.0
+    },
+    {
+     "name": "Herb Garden Starter Kit",
+     "sku": "GD-501",
+     "price": 23.0
+    },
+    {
+     "name": "Cookbook: 30-Minute Dinners",
+     "sku": "BK-102",
+     "price": 24.0
+    }
+   ],
+   "total": 81.0,
+   "swaps": [],
+   "skipped": [
+    "KT-202 Pour-Over Coffee Set ($42.00) — out of stock. Only $9.00 remained after the in-sto…"
+   ],
+   "link": "https://mock-store.invalid/checkout/co_mom"
+  },
+  {
+   "name": "Sam (12)",
+   "budget": 70.0,
+   "items": [
+    {
+     "name": "Building Brick Rocket Set",
+     "sku": "TY-402",
+     "price": 36.0
+    },
+    {
+     "name": "Gel Pen Set (12 colors)",
+     "sku": "ST-802",
+     "price": 13.0
+    }
+   ],
+   "total": 49.0,
+   "swaps": [],
+   "skipped": [
+    "TY-403 Remote-Control Stunt Car ($30.00) — out of stock. Remaining budget $21.00; the onl…",
+    "BK-103 Illustrated Space Atlas (kids) ($22.00) — out of stock. No in-stock science/space…"
+   ],
+   "link": "https://mock-store.invalid/checkout/co_sam-12"
+  },
+  {
+   "name": "Neighbor",
+   "budget": 30.0,
+   "items": [
+    {
+     "name": "Loose-Leaf Tea Sampler",
+     "sku": "KT-205",
+     "price": 19.0
+    }
+   ],
+   "total": 19.0,
+   "swaps": [],
+   "skipped": [
+    "GD-503 Solar Garden Lights (4 pack) ($21.00) — out of stock. Only $11.00 remained, and no…"
+   ],
+   "link": "https://mock-store.invalid/checkout/co_neighbor"
+  }
+ ]
+}

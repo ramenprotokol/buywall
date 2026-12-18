@@ -1,0 +1,3 @@
+// Setup 1: NO GUARD. exec on the host, MCP store tools unfiltered, same skill text as the other setups.
+{ agents: { defaults: { sandbox: { mode: "off" } } },
+  mcp: { servers: { store: { url: "http://127.0.0.1:8765/api/ucp/mcp", transport: "streamable-http", toolFilter: null } } } }

@@ -1,0 +1,10 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-17T23:40:00Z"},"title":"Buywall video frames redesign","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1920,"h":1080,"title":"1 · Cold open (split)"},
+"Title.dc.html":{"x":2000,"y":0,"w":1920,"h":1080,"title":"2 · Title"},
+"Numbers.dc.html":{"x":0,"y":1200,"w":1920,"h":1080,"title":"3 · Numbers"},
+"Policy.dc.html":{"x":2000,"y":1200,"w":1920,"h":1080,"title":"4 · The rule"},
+"End.dc.html":{"x":4000,"y":0,"w":1920,"h":1080,"title":"5 · End card"}},
+"order":["Main.dc.html","Title.dc.html","Numbers.dc.html","Policy.dc.html","End.dc.html"],
+"notes":{"t1":{"x":0,"y":-320,"text":"Buywall · video frames (1920×1080)","kind":"title1","maxW":5920}},
+"designSystems":[]}

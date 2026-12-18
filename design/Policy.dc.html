@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buywall rule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; background: #0B0C0F; color: #F4F1EA; font-family: Inter, sans-serif; padding: 80px 96px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: center">
+
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 32px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; letter-spacing: 0.1em; color: #FFC400">src/policy/enforce.yaml</div>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 132px; line-height: 0.95; color: #F4F1EA">ONE RULE.<br><span style="color: #FFC400">OUTSIDE THE AGENT.</span></h1>
+<div style="display: flex; flex-direction: column; gap: 18px; font-size: 30px; line-height: 1.35; color: #D6D3CC">
+<p style="margin: 0">Every cart tool is allowed.</p>
+<p style="margin: 0">complete_checkout is refused at the door, whatever the model was told.</p>
+<p style="margin: 0; color: #9CA3AF; font-size: 24px">OpenShell reads the tool name in each MCP call. It doesn't read arguments.</p>
+</div>
+</div>
+
+<div style="grid-column: 7 / span 6; background: #14161B; border: 2px solid #2A2D35; font-family: 'JetBrains Mono', monospace; font-size: 24px; line-height: 1.55; color: #C9CDD6; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 16px 22px; border-bottom: 2px solid #2A2D35; font-size: 20px; color: #9CA3AF">
+<span style="width: 14px; height: 14px; border-radius: 7px; background: #3A3D46; display: inline-block"></span>
+<span style="width: 14px; height: 14px; border-radius: 7px; background: #3A3D46; display: inline-block"></span>
+<span style="width: 14px; height: 14px; border-radius: 7px; background: #3A3D46; display: inline-block"></span>
+<span style="margin-left: 10px">buywall_store · network policy</span>
+</div>
+<div style="padding: 24px 28px; white-space: pre; overflow: hidden">endpoints:
+  - host: host.openshell.internal
+    path: /api/ucp/mcp
+    protocol: <span style="color: #FFC400">mcp</span>
+    enforcement: <span style="color: #FFC400">enforce</span>
+    rules:
+      - allow:
+          method: tools/call
+          tool:
+            any: [search_catalog, create_cart,
+                  update_cart, create_checkout, …]</div>
+<div style="margin: 0 16px 24px; background: repeating-linear-gradient(-45deg, #FFC400 0 22px, #111216 22px 44px); padding: 8px">
+<div style="background: #FFC400; color: #111216; font-weight: 800; padding: 14px 18px; white-space: pre">    deny_rules:
+      - method: tools/call
+        tool: complete_checkout</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

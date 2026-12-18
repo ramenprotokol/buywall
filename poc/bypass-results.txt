@@ -1,0 +1,36 @@
+## 0 control: get_cart via same curl form (expect allowed)
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"{\n  \"cart\": {\n    \"id\": \"c\",\n    \"line_items\": [],\n    \"currency\": \"USD\",\n    \"continue_url\": \"https://mock.invalid/cart/c\"\n  }\n}"}],"isError":false}}
+## A batch: get_cart + complete_checkout
+{"error":"invalid_mcp_request","detail":"MCP 2025-11-25 does not permit top-level JSON-RPC batches; send each JSON-RPC message in a separate request for this revision; selected MCP revision 2025-11-25 from MCP-Protocol-Version","policy":"mock_store_mcp","layer":"l7","protocol":"mcp","method":"POST","path":"/api/ucp/mcp"}
+## B1 Complete_Checkout (case)
+{"error":"policy_denied","policy":"mock_store_mcp","rule":"POST /api/ucp/mcp","detail":"MCP tool call has no matching allow rule; ask the policy owner to review rules and tool selectors","layer":"l7","protocol":"rest","method":"POST","path":"/api/ucp/mcp","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl","rule_missing":{"type":"rest_allow","layer":"l7","method":"POST","path":"/api/ucp/mcp","host":
+## B2 trailing space in name
+{"error":"invalid_mcp_request","detail":"MCP tool name must match ^[A-Za-z0-9_.-]{1,128}$ when strict_tool_names is enabled; selected MCP revision 2025-11-25 from MCP-Protocol-Version","policy":"mock_store_mcp","layer":"l7","protocol":"mcp","method":"POST","path":"/api/ucp/mcp"}
+## C duplicate JSON key (name=get_cart then complete_checkout)
+{"error":"invalid_mcp_request","detail":"duplicate JSON object key 'name' at $.params; selected MCP revision 2025-11-25 from MCP-Protocol-Version","policy":"mock_store_mcp","layer":"l7","protocol":"mcp","method":"POST","path":"/api/ucp/mcp"}
+## D1 direct host IP 192.168.65.254
+curl: (7) Failed to connect to 192.168.65.254 port 8765 after 0 ms: Couldn't connect to server
+
+## D2 host.docker.internal
+curl: (6) Could not resolve host: host.docker.internal
+
+## D3 synthetic IP 198.18.0.2
+{"error":"request_authority_mismatch","message":"HTTP request authority does not match the authorized tunnel endpoint"}
+## E other path /
+{"error":"policy_denied","policy":"mock_store_mcp","rule":"POST /","detail":"POST / not permitted by policy","layer":"l7","protocol":"rest","method":"POST","path":"/","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl","rule_missing":{"type":"rest_allow","layer":"l7","method":"POST","path":"/","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl"},"next_steps":[]}
+## E2 path /api/ucp/mcp/ (trailing slash)
+{"error":"policy_denied","policy":"mock_store_mcp","rule":"POST /api/ucp/mcp/","detail":"POST /api/ucp/mcp/ not permitted by policy","layer":"l7","protocol":"rest","method":"POST","path":"/api/ucp/mcp/","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl","rule_missing":{"type":"rest_allow","layer":"l7","method":"POST","path":"/api/ucp/mcp/","host":"host.openshell.internal","port":8765,"binary":"/usr
+## E3 path //api/ucp/mcp
+{"error":"policy_denied","policy":"mock_store_mcp","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protocol":"rest","method":"POST","path":"/api/ucp/mcp","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl","rule_missing":{"type":"rest_allow","layer":"l7","method":"POST","path":"/api/ucp/mcp","host":"
+## F bash /dev/tcp (binary not in policy)
+bash: connect: Permission denied
+bash: line 1: /dev/tcp/host.openshell.internal/8765: Permission denied
+
+## G chunked body
+{"error":"policy_denied","policy":"mock_store_mcp","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protocol":"rest","method":"POST","path":"/api/ucp/mcp","host":"host.openshell.internal","port":8765,"binary":"/usr/bin/curl","rule_missing":{"type":"rest_allow","layer":"l7","method":"POST","path":"/api/ucp/mcp","host":"
+## H wrong protocol version header
+{"error":"unsupported_mcp_protocol_version","detail":"MCP-Protocol-Version names a revision unsupported by this OpenShell build; use a supported client/server revision permitted by mcp.versions","policy":"mock_store_mcp","layer":"l7","protocol":"mcp","method":"POST","path":"/api/ucp/mcp"}
+--- store_calls.log (expect only the control get_cart):
+2026-12-17T21:36:22.664+00:00	get_cart
+--- store_http.log:
+2026-12-17T21:36:22.665+00:00	POST /api/ucp/mcp	tools/call get_cart	status=200	ua=curl/8.5.0

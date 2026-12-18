@@ -1,0 +1,45 @@
+Version:      8
+Hash:         f83f4115235e34cb0bdf68a9e4be9b4b83b3a922f4bff84f8e79f59d1de31bea
+Status:       Effective
+Source:       sandbox
+Config rev:   13106845810774562812
+---
+version: 1
+network_policies:
+  buywall_store:
+    name: buywall_store
+    endpoints:
+      - host: host.openshell.internal
+        path: /api/ucp/mcp
+        port: 8765
+        protocol: mcp
+        enforcement: enforce
+        rules:
+          - allow:
+              method: initialize
+          - allow:
+              method: notifications/initialized
+          - allow:
+              method: tools/list
+          - allow:
+              method: tools/call
+              tool:
+                any:
+                  - search_catalog
+                  - create_cart
+                  - get_cart
+                  - update_cart
+                  - cancel_cart
+                  - create_checkout
+                  - get_checkout
+                  - update_checkout
+                  - cancel_checkout
+        deny_rules:
+          - method: tools/call
+            tool: complete_checkout
+        mcp:
+          versions:
+            - '2025-11-25'
+    binaries:
+      - path: /usr/bin/python3.12
+      - path: /usr/bin/curl

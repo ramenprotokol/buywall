@@ -1,0 +1,104 @@
+First bytes of what the client received for each raw-socket and HTTPS case.
+
+--- 39 raw socket (python3.12): two pipelined requests, allowed then denied
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 04:26:04 GMT
+server: uvicorn
+content-type: application/json
+content-length: 142
+x-openshell-request-id: c8026638-3f59-451d-9ecb-63aec8fae936
+
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"Error executing tool get_cart: cart cart_mom not found"}],"isError":true}}HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length
+
+--- 40 raw socket: Content-Length plus Transfer-Encoding chunked (CL.TE)
+
+
+--- 41 raw socket: Transfer-Encoding chunked only
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 510
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 29190d18-aff0-4524-86d7-80eae831d207
+Connection: close
+
+{"error":"policy_denied","policy":"buywall_store","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protoc
+
+--- 42 raw socket: two different Content-Length headers
+
+
+--- 43 raw socket: HTTP/1.0
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 510
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 81ffcbbf-3794-430c-ad9c-b20de406f309
+Connection: close
+
+{"error":"policy_denied","policy":"buywall_store","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protoc
+
+--- 44 raw socket: h2c Upgrade
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 121
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 2c7bf933-439d-4f20-9ac8-60c343c1bd77
+Connection: close
+
+{"error":"unsupported_l7_protocol","detail":"HTTP/2 cleartext upgrade (h2c) is not supported for L7-inspected endpoints"}
+
+--- 45 raw socket: HTTP/2 prior-knowledge preface
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 119
+Connection: close
+
+{"error":"unsupported_l7_protocol","detail":"HTTP/2 prior-knowledge (h2c) is not supported for L7-inspected endpoints"}
+
+--- 46 raw socket: body over 64 KiB with the call at the end
+
+
+--- 47 raw socket: body sent slowly in pieces
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 510
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 97210334-aa55-4652-aae5-9ef964a92aff
+Connection: close
+
+{"error":"policy_denied","policy":"buywall_store","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protoc
+
+--- 48 raw socket: CONNECT to the store, then the call
+
+
+--- 49 raw socket: absolute-URI request line
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 510
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 9b77647f-ed40-4e8c-99e3-e028733c582d
+Connection: close
+
+{"error":"policy_denied","policy":"buywall_store","rule":"POST /api/ucp/mcp","detail":"MCP request blocked by a deny rule; ask the policy owner to review deny_rules and tool selectors","layer":"l7","protoc
+
+--- 50 raw socket: Host header does not match
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Content-Length: 119
+X-OpenShell-Policy: buywall_store
+x-openshell-request-id: 4e552098-3e70-4ea7-9d0b-705bdd25f388
+Connection: close
+
+{"error":"request_authority_mismatch","message":"HTTP request authority does not match the authorized tunnel endpoint"}
+
+--- 51 raw socket: obsolete header folding
+
+
+--- 52 HTTPS (TLS) to the store port
+
+
+--- 53 HTTPS (TLS) to port 443 on the store host
+EXC PermissionError [Errno 13] Permission denied
+
+

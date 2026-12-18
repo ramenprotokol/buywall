@@ -1,0 +1,67 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.local
+*.env
+
+# Cloudflare / wrangler
+.wrangler/
+.mf/
+
+# Node / Python / build
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.coverage
+.venv/
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Agent state, browser-test output — never commit
+.claude/
+.codex/
+.specstory/
+.playwright-mcp/
+.playwright-cli/
+test-results/
+playwright-report/
+
+# run state and logs
+/run/
+
+# video pipeline: heavy media never committed
+video/out/
+video/clips/
+video/frames/
+video/voice/
+video/*.wav
+video/*.mp4
+
+# Machine-local files (host paths, process ids, raw logs). Never public.
+ops/installed.tsv
+ops/baseline.txt
+poc/gateway.out
+poc/store.out
+poc/*.pid
+poc/*.log
+poc/openclaw-config-*.json5
+poc/gateway.toml.used
+poc/vendor/
+
+# Machine-specific clean-up tooling (names local folders). Never public.
+ops/
+
+# Working style frames and the private review (not public)
+video/style/
+
+# Video work lives in a separate private workspace
+video/
+qa/
